@@ -1,0 +1,35 @@
+name: Project statistics
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: write
+  issues: read
+  pull-requests: read
+concurrency: project-statistics
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Read GitHub release and project counts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/stats.mjs "$RUNNER_TEMP"
+      - name: Publish only changed statistics on the stats branch
+        run: |
+          if git ls-remote --exit-code --heads origin stats >/dev/null; then
+            git fetch --depth=1 origin refs/heads/stats:refs/remotes/origin/stats
+            git switch --create stats origin/stats
+          else
+            git switch --orphan stats
+          fi
+          cp "$RUNNER_TEMP"/stats.{json,svg} .
+          git add stats.json stats.svg
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh GitHub download and community statistics'
+          git push origin HEAD:refs/heads/stats
