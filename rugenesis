@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
-version=0.2.0
+version=0.2.1
 web=/var/www/ruTorrent-5.3.30
 root=/usr/local/lib/rugenesis
 unit=/etc/systemd/system/rtorrent.service
@@ -90,6 +90,8 @@ install_native() {
     if id "$who" &>/dev/null; then die "Existing account $who. Use advanced mode."; fi
   done
   if getent group rt-common >/dev/null; then die 'Existing rt-common group. Use advanced mode.'; fi
+  dpkg --compare-versions "$(getconf GNU_LIBC_VERSION | cut -d' ' -f2)" ge 2.35 ||
+    die 'This build requires glibc 2.35 or newer.'
   pkgdir=$here/packages
   local engine='Build from verified source'
   [[ -f $pkgdir/rtorrent_0.16.32-1_${arch}.deb ]] && engine='Prebuilt native packages'

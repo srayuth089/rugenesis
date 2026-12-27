@@ -29,6 +29,10 @@ cat >>"$out" <<'HEADER'
     tar -xzf "$work/payload" -C "$2"
     exit 0
   fi
+  if ! command -v dpkg >/dev/null || ! command -v apt-get >/dev/null; then
+    echo "This release needs Debian or Ubuntu with APT and dpkg. No packages were installed." >&2
+    exit 1
+  fi
   [[ $(dpkg --print-architecture) == "$arch" ]] || { echo "This file requires Linux $arch with dpkg."; exit 1; }
   tar -xzf "$work/payload" -C "$work"
   bash "$work/rugenesis" "$@"
