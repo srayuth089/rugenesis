@@ -64,3 +64,14 @@ The quick installer creates `rt-daemon`, `rt-user` and `rt-common`, configures A
 - [btop](https://github.com/aristocratos/btop) and the [Grok CLI](https://docs.grok.com/build/cli/reference) inspired the terminal controls.
 - Original ruGenesis code uses the [MIT license](LICENSE). Bundled programs retain their upstream licenses. The [build script](scripts/build-engine.sh) lists source archives, checksums and compiler options. Release assets include the corresponding rTorrent and libtorrent sources.
 - The [workflow](.github/workflows/linux.yml) builds native packages, tests the installer payload and creates build attestations. The installer also fetches distribution packages, a checksum-pinned ruTorrent archive and the current Public Suffix List.
+
+---
+
+<p align="center">
+  <strong>☕ Support ruGenesis</strong><br>
+  ruGenesis is free. If it saved you time, you can <a href="https://buymeacoffee.com/srayuth">buy Srayuth a coffee</a>.
+</p>
+<p align="center">
+  <a href="https://buymeacoffee.com/srayuth"><img src="docs/qr-code.png" width="160" height="160" alt="Scan to buy Srayuth a coffee"></a><br>
+  <a href="https://buymeacoffee.com/srayuth">buymeacoffee.com/srayuth</a>
+</p>
