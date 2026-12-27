@@ -6,13 +6,15 @@ Install [rTorrent](https://github.com/rakshasa/rtorrent) 0.16.32, [libtorrent](h
 
 ## Quick start
 
-Use a clean Debian 13 or Ubuntu 24.04 / 26.04 server with systemd, APT, Bash, curl and port 80 available. Native builds target amd64 and arm64. We tested the installation on ARM64 servers and the build on both architectures. Other Linux releases are unverified.
+Use a clean Debian 12 / 13 or Ubuntu 22.04 / 24.04 / 26.04 server with systemd, APT, Bash, curl and port 80 available. Native builds target amd64 and arm64. Choose one installation method. DNF and Zypper systems are currently unsupported.
+
+### Prebuilt installer · fastest
 
 Run these commands on the server as root or a user with sudo. The download is pinned to a release. Review the plan before confirming.
 
 ```bash
 file="rugenesis-linux-$(dpkg --print-architecture).run"
-url="https://github.com/srayuth089/rugenesis/releases/download/v0.2.0"
+url="https://github.com/srayuth089/rugenesis/releases/download/v0.2.1"
 curl -fSLO "$url/$file" &&
 curl -fSLO "$url/$file.sha256" &&
 sha256sum -c "$file.sha256" &&
@@ -26,6 +28,22 @@ gh attestation verify "$file" --repo srayuth089/rugenesis
 bash "$file" --extract review
 ls review
 ```
+
+### APT · install the CLI first
+
+The [CLI package](https://github.com/srayuth089/rugenesis/releases/download/v0.2.1/rugenesis.deb) installs the command and manual page. Review the [packaging and verification notes](docs/debian.md). The package is currently available from GitHub Releases. Use the local file path with APT.
+
+```bash
+url="https://github.com/srayuth089/rugenesis/releases/download/v0.2.1"
+curl -fSLO "$url/rugenesis.deb" &&
+curl -fSLO "$url/rugenesis.deb.sha256" &&
+sha256sum -c rugenesis.deb.sha256 &&
+sudo apt install ./rugenesis.deb
+```
+
+Run `rugenesis` when ready to configure the server. The CLI builds the engine locally after confirmation. You can verify the file with `gh attestation verify rugenesis.deb --repo srayuth089/rugenesis` before installing.
+
+### Source checkout and automation
 
 To build on the host from a source checkout, run `bash rugenesis install`. To preview without installing, append `--plan`. For unattended setup, use `install --yes`. Set `RUGENESIS_BASE=/mnt/data/rtorrent` for a new directory on a mounted volume. Back up existing data before using Advanced.
 

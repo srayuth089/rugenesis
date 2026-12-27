@@ -10,6 +10,19 @@ ruGenesis publishes a CLI package for testing. Installing the CLI installs the c
 
 Removing the CLI leaves a separately configured server and downloads in place. Avoid mixing a standalone installation under `/usr/local` and the Debian package under `/usr` on the same host.
 
+## Rebuild the source package
+
+Download `rugenesis-debian-source-0.2.1.tar.gz` from the release. The outer archive preserves the exact filenames referenced by the Debian source control file. The release hosting service can replace the tilde in individual filenames.
+
+```bash
+tar -xzf rugenesis-debian-source-0.2.1.tar.gz
+dpkg-source -x rugenesis_0.2.1-1~rugenesis1.dsc
+cd rugenesis-0.2.1
+dpkg-buildpackage -us -uc -b
+```
+
+The build needs build-essential, dpkg-dev and debhelper. The source control file is unsigned. CI attestations cover the binary CLI and the two native installers.
+
 ## Before submitting to the distribution
 
 1. Check the [Debian package index](https://packages.debian.org/) and [WNPP](https://www.debian.org/devel/wnpp/) for existing work. Choose a monitored maintainer address and file an Intent to Package report following the [Developer's Reference](https://www.debian.org/doc/manuals/developers-reference/pkgs.html#new-packages).
