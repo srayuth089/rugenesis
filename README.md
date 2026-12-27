@@ -1,5 +1,12 @@
 # ruGenesis · rTorrent + ruTorrent, Reborn
 
+[![Native Linux builds](https://github.com/srayuth089/rugenesis/actions/workflows/linux.yml/badge.svg?branch=main)](https://github.com/srayuth089/rugenesis/actions/workflows/linux.yml)
+[![Latest release](https://img.shields.io/github/v/release/srayuth089/rugenesis?color=36bea6&label=release)](https://github.com/srayuth089/rugenesis/releases/latest)
+
+[![Installer downloads by architecture, Debian CLI downloads, stars, forks, pull requests and open issues](https://raw.githubusercontent.com/srayuth089/rugenesis/stats/stats.svg)](https://github.com/srayuth089/rugenesis/blob/stats/stats.json)
+
+<sub>GitHub release downloads include repeat and test downloads. No install tracking. [Statistics](.github/workflows/stats.yml) refresh every six hours.</sub>
+
 Install [rTorrent](https://github.com/rakshasa/rtorrent) 0.16.32, [libtorrent](https://github.com/rakshasa/libtorrent) 0.16.32 and [ruTorrent](https://github.com/Novik/ruTorrent) 5.3.30 directly on a Linux server. Review the plan and click **Install** or press **Enter**. The console runs only when you open it.
 
 [Download](https://github.com/srayuth089/rugenesis/releases) · [Builds](https://github.com/srayuth089/rugenesis/actions/workflows/linux.yml) · [Installation code](rugenesis) · [Report an issue](https://github.com/srayuth089/rugenesis/issues)
