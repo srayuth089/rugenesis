@@ -1,24 +1,55 @@
 name: Native Linux
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  engine:
+  native:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 40
+    permissions:
+      contents: read
+      attestations: write
+      id-token: write
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, ubuntu-24.04-arm]
     steps:
-      - uses: actions/checkout@v4
-      - name: Native toolchain
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check scripts and menu controls
+        run: |
+          for f in rugenesis lib/*.bash scripts/*.sh; do bash -n "$f"; done
+          bash tests/terminal.sh
+      - name: Prepare the native toolchain
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y build-essential pkg-config libcurl4-openssl-dev libssl-dev zlib1g-dev libncurses-dev libsigc++-2.0-dev
-      - run: scripts/build-engine.sh dist
-      - uses: actions/upload-artifact@v4
+      - name: Compile verified upstream releases
+        run: JOBS=$(nproc) scripts/build-engine.sh dist
+      - name: Package and verify the installer
+        run: |
+          scripts/package.sh
+          (cd dist && sha256sum -c *.run.sha256)
+          bash dist/*.run --extract extracted
+          cmp ./rugenesis extracted/rugenesis
+          sudo dpkg -i extracted/packages/*.deb
+          sudo ldconfig
+          /usr/bin/rtorrent -h > version.txt
+          grep -F 'version 0.16.32' version.txt
+      - name: Attest the installer
+        if: github.event_name != 'pull_request'
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          name: engine-${{ matrix.os }}
-          path: dist/*.deb
+          subject-path: dist/*.run
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rugenesis-${{ matrix.os }}
+          path: dist/*.run*
           if-no-files-found: error
