@@ -3,6 +3,8 @@ export NCURSES_NO_UTF8_ACS=1
 #dialog output seperator
 separator=":"
 # Use the invoking account even under sudo or without a login terminal.
+managed_root=/usr/local/lib/rugenesis
+if [[ $0 == /usr/lib/rugenesis/* ]]; then managed_root=/var/lib/rugenesis; fi
 stdin_user=${SUDO_USER:-$(id -un)}
 stdin_home=$(getent passwd "$stdin_user" | cut -d: -f6)
 if [[ $stdin_home != /* || ! -d $stdin_home ]]; then
@@ -1912,7 +1914,7 @@ EOF
 		#chmod 777 /var/www/$SELECTED_CUT/share
 
 		CREATE_AND_ACTIVATE_CONF "$SELECTED_CUT" || return 1
-        if [[ -d /usr/local/lib/rugenesis/sites ]]; then touch "/usr/local/lib/rugenesis/sites/$SELECTED_CUT"; fi
+        if [[ -d $managed_root/sites ]]; then touch "$managed_root/sites/$SELECTED_CUT"; fi
 
 		# only for install log needed
 		echo "rutorrent config.php" 1>> "$LOG_REDIRECTION"
@@ -2002,11 +2004,11 @@ function WEBAUTH_TOGGLE {
 	if [[ -n $active ]] && grep -q '# ruGenesis access begin' "/etc/apache2/sites-available/$active.conf"; then
 		if grep -q 'Require valid-user' "/etc/apache2/sites-available/$active.conf"; then
 			if dialog --yesno "Return to local-only access without a password?" 7 60; then
-				/usr/local/bin/rugenesis web local
+				rugenesis web local
 			fi
 		else
 			clear
-			/usr/local/bin/rugenesis web
+			rugenesis web
 			read -r -p 'Enter to return' _
 		fi
 		MENU
@@ -3097,7 +3099,7 @@ function REMOVE_UNUSED_RUTORRENTS () {
 
 function REMOVE_EVERYTHING () {
     local mode=keep result
-    if [[ ! -f /usr/local/lib/rugenesis/base ]]; then
+    if [[ ! -f $managed_root/base ]]; then
         dialog --msgbox "No managed installation record. Refusing to remove untracked files." 8 62
         MENU
         return

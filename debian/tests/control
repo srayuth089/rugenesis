@@ -1,0 +1,3 @@
+Test-Command: rugenesis --version | grep -F ruGenesis && rugenesis --help | grep -F install
+Depends: @
+Restrictions: superficial

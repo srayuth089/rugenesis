@@ -8,6 +8,7 @@ log=/var/log/rugenesis-install.log
 base=${RUGENESIS_BASE:-/srv/rtorrent}
 here=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
 [[ -e $here/lib/advanced.bash ]] || here=$root
+if [[ $here == /usr/lib/rugenesis ]]; then root=/var/lib/rugenesis; fi
 blue='' white='' dim='' reset=''
 if [[ -t 1 && -z ${NO_COLOR:-} ]]; then
   blue=$'\e[1;36m'; white=$'\e[1m'; dim=$'\e[2m'; reset=$'\e[0m'
@@ -111,6 +112,10 @@ install_native() {
     apt-get install -y --no-install-recommends build-essential pkg-config libcurl4-openssl-dev libssl-dev zlib1g-dev libncurses-dev libsigc++-2.0-dev
     step '     ' 'Compiling locally. This can take several minutes.' >&3
     pkgdir=$tmp/packages
+    if [[ $ID == ubuntu && $VERSION_ID == 22.04 ]]; then
+      apt-get install -y --no-install-recommends g++-12
+      export CC=gcc-12 CXX=g++-12
+    fi
     bash "$here/scripts/build-engine.sh" "$pkgdir"
   fi
   step '2 / 5' 'Installing rTorrent and libtorrent' >&3
@@ -133,9 +138,10 @@ install_native() {
   systemctl enable apache2
   systemctl restart apache2
   for _ in {1..20}; do [[ ! -S /run/rtorrent/rpc.socket ]] || break; sleep 0.5; done
-  install -d "$root/lib" "$root/scripts" "$root/sites"
+  install -d "$root/sites"
   touch "$root/accounts" "$root/sites/${web##*/}"
-  if [[ $here != "$root" ]]; then
+  if [[ $here != "$root" && $here != /usr/lib/rugenesis ]]; then
+    install -d "$root/lib" "$root/scripts"
     install -m644 "$here"/lib/*.bash "$root/lib/"
     install -m755 "$here/scripts/build-engine.sh" "$root/scripts/"
     install -m755 "$here/rugenesis" /usr/local/bin/rugenesis
@@ -151,7 +157,7 @@ install_native() {
   finish
   if [[ ${RUGENESIS_SHOW:-} == 1 && -t 0 ]]; then
     sleep 2
-    /usr/local/bin/rugenesis dashboard
+    rugenesis dashboard
   fi
   exit 0
 }

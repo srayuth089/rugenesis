@@ -1,0 +1,21 @@
+Source: rugenesis
+Section: net
+Priority: optional
+Maintainer: ruGenesis contributors <1086418+srayuth089@users.noreply.github.com>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/srayuth089/rugenesis
+Vcs-Git: https://github.com/srayuth089/rugenesis.git
+Vcs-Browser: https://github.com/srayuth089/rugenesis
+
+Package: rugenesis
+Architecture: all
+Depends: ${misc:Depends}, apt, bash (>= 5), systemd, util-linux, procps
+Recommends: sudo, wget, dialog
+Description: terminal setup and management tool for rTorrent and ruTorrent
+ Review installation settings, inspect service status, check the local RPC
+ socket and diagnose PHP connectivity from a terminal.
+ .
+ Installation of this package provides the CLI. Server setup is a separate
+ interactive operation requiring root privileges and network access.

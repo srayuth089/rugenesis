@@ -2,6 +2,7 @@
 # Limit cleanup to the exact service, site and directory recorded at setup.
 set -euo pipefail
 root=/usr/local/lib/rugenesis
+if [[ $0 == /usr/lib/rugenesis/* ]]; then root=/var/lib/rugenesis; fi
 unit=/etc/systemd/system/rtorrent.service
 [[ -f $root/base && -f $unit ]] || { echo "No managed installation record."; exit 1; }
 read -r base < "$root/base"

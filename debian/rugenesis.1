@@ -1,0 +1,40 @@
+.TH RUGENESIS 1 "December 2026" "ruGenesis" "User Commands"
+.SH NAME
+rugenesis \- configure and manage rTorrent and ruTorrent
+.SH SYNOPSIS
+.B rugenesis
+.RI [ command ]
+.SH DESCRIPTION
+Open a terminal console or, on a new server, review a setup plan.
+Installing the CLI leaves server settings unchanged.
+.SH COMMANDS
+.TP
+.B install [\-\-plan|\-\-yes]
+Configure a clean systemd host. The plan option previews changes.
+The yes option skips confirmation. Setup downloads source archives,
+builds native packages and configures Apache, PHP and rTorrent.
+.TP
+.B status [\-\-json]
+Report service and socket state.
+.TP
+.B check
+Check RPC access and the PHP environment as the web server user.
+.TP
+.B repair
+Back up the PHP configuration and repair the RPC endpoint.
+.TP
+.B web [local]
+Show SSH tunnel instructions and configure web authentication.
+The local option restores local access only.
+.TP
+.B advanced
+Open the advanced menu.
+.TP
+.B start, stop, logs
+Control rTorrent or display its service log.
+.SH FILES
+.I /var/log/rugenesis-install.log
+contains installation diagnostics.
+.SH SEE ALSO
+.BR rtorrent (1),
+.BR systemctl (1)

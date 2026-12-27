@@ -1,0 +1,5 @@
+rugenesis (0.2.1-1~rugenesis1) unstable; urgency=medium
+
+  * Initial project build of the ruGenesis command-line tools.
+
+ -- ruGenesis contributors <1086418+srayuth089@users.noreply.github.com>  Sun, 27 Dec 2026 06:25:00 +0000

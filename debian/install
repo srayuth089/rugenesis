@@ -1,0 +1,3 @@
+rugenesis usr/lib/rugenesis
+lib/*.bash usr/lib/rugenesis/lib
+scripts/build-engine.sh usr/lib/rugenesis/scripts
