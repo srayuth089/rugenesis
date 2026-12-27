@@ -9,7 +9,7 @@
 
 Install [rTorrent](https://github.com/rakshasa/rtorrent) 0.16.32, [libtorrent](https://github.com/rakshasa/libtorrent) 0.16.32 and [ruTorrent](https://github.com/Novik/ruTorrent) 5.3.30 directly on a Linux server. Review the plan and click **Install** or press **Enter**. The console runs only when you open it.
 
-[Download](https://github.com/srayuth089/rugenesis/releases) · [Builds](https://github.com/srayuth089/rugenesis/actions/workflows/linux.yml) · [Installation code](rugenesis) · [Report an issue](https://github.com/srayuth089/rugenesis/issues)
+[Download](https://github.com/srayuth089/rugenesis/releases) · [OS test results](docs/compatibility.md) · [Builds](https://github.com/srayuth089/rugenesis/actions/workflows/linux.yml) · [Installation code](rugenesis) · [Report an issue](https://github.com/srayuth089/rugenesis/issues)
 
 ## Quick start
 

@@ -1,0 +1,35 @@
+image	cpu	id	os	installer	result	cli_install_plan_remove
+debian-12	x86	114690387	Debian GNU/Linux 12 (bookworm) / x86_64	0.2.1	PASS	PASS
+debian-12	arm	114690389	Debian GNU/Linux 12 (bookworm) / aarch64	0.2.1	PASS	PASS
+debian-13	x86	310554929	Debian GNU/Linux 13 (trixie) / x86_64	0.2.1	PASS	PASS
+debian-13	arm	310557660	Debian GNU/Linux 13 (trixie) / aarch64	0.2.1	PASS	PASS
+ubuntu-22.04	x86	67794396	Ubuntu 22.04.5 LTS / x86_64	0.2.1	PASS	PASS
+ubuntu-22.04	arm	103908130	Ubuntu 22.04.5 LTS / aarch64	0.2.1	PASS	PASS
+ubuntu-24.04	x86	161547269	Ubuntu 24.04.5 LTS / x86_64	0.2.1	PASS	PASS
+ubuntu-24.04	arm	161547270	Ubuntu 24.04.5 LTS / aarch64	0.2.1	PASS	PASS
+ubuntu-26.04	x86	387894169	Ubuntu 26.04.1 LTS / x86_64	0.2.1	PASS	PASS
+ubuntu-26.04	arm	387894171	Ubuntu 26.04.1 LTS / aarch64	0.2.1	PASS	PASS
+alma-8	x86	104788983	AlmaLinux 8.10 (Cerulean Leopard) / x86_64	0.2.0	UNSUPPORTED_DPKG	not tested
+alma-8	arm	105906499	AlmaLinux 8.10 (Cerulean Leopard) / aarch64	0.2.0	UNSUPPORTED_DPKG	not tested
+alma-9	x86	104788996	AlmaLinux 9.9 (Chartreuse Bobcat) / x86_64	0.2.0	UNSUPPORTED_DPKG	not tested
+alma-9	arm	105906519	AlmaLinux 9.9 (Chartreuse Bobcat) / aarch64	0.2.0	UNSUPPORTED_DPKG	not tested
+alma-10	x86	245249013	AlmaLinux 10.3 (Mauve Lion) / x86_64	0.2.0	UNSUPPORTED_DPKG	not tested
+alma-10	arm	245249165	AlmaLinux 10.3 (Mauve Lion) / aarch64	0.2.0	UNSUPPORTED_DPKG	not tested
+centos-stream-9	x86	59752342	CentOS Stream 9 / x86_64	0.2.0	UNSUPPORTED_DPKG	not tested
+centos-stream-9	arm	103907339	CentOS Stream 9 / aarch64	0.2.0	UNSUPPORTED_DPKG	not tested
+centos-stream-10	x86	210163277	CentOS Stream 10 (Coughlan) / x86_64	0.2.0	UNSUPPORTED_DPKG	not tested
+centos-stream-10	arm	210163284	CentOS Stream 10 (Coughlan) / aarch64	0.2.0	UNSUPPORTED_DPKG	not tested
+fedora-43	x86	342035601	Fedora Linux 43 (Forty Three) / x86_64	0.2.0	UNSUPPORTED_DPKG	not tested
+fedora-43	arm	342035605	Fedora Linux 43 (Forty Three) / aarch64	0.2.0	UNSUPPORTED_DPKG	not tested
+fedora-44	x86	387893188	Fedora Linux 44 (Forty Four) / x86_64	0.2.0	UNSUPPORTED_DPKG	not tested
+fedora-44	arm	387893189	Fedora Linux 44 (Forty Four) / aarch64	0.2.0	UNSUPPORTED_DPKG	not tested
+fedora-45	x86	463322880	Fedora Linux 45 (Forty Five) / x86_64	0.2.0	UNSUPPORTED_DPKG	not tested
+fedora-45	arm	463322912	Fedora Linux 45 (Forty Five) / aarch64	0.2.0	UNSUPPORTED_DPKG	not tested
+opensuse-16	x86	342262088	openSUSE Leap 16.1 / x86_64	0.2.0	UNSUPPORTED_DPKG	not tested
+opensuse-16	arm	342262097	openSUSE Leap 16.1 / aarch64	0.2.0	UNSUPPORTED_DPKG	not tested
+rocky-8	x86	45780948	Rocky Linux 8.10 (Green Obsidian) / x86_64	0.2.0	UNSUPPORTED_DPKG	not tested
+rocky-8	arm	103907722	Rocky Linux 8.10 (Green Obsidian) / aarch64	0.2.0	UNSUPPORTED_DPKG	not tested
+rocky-9	x86	76766499	Rocky Linux 9.9 (Blue Onyx) / x86_64	0.2.0	UNSUPPORTED_DPKG	not tested
+rocky-9	arm	103907769	Rocky Linux 9.9 (Blue Onyx) / aarch64	0.2.0	UNSUPPORTED_DPKG	not tested
+rocky-10	x86	245249370	Rocky Linux 10.3 (Red Quartz) / x86_64	0.2.0	UNSUPPORTED_DPKG	not tested
+rocky-10	arm	245249744	Rocky Linux 10.3 (Red Quartz) / aarch64	0.2.0	UNSUPPORTED_DPKG	not tested
