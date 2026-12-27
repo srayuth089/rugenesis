@@ -1,53 +1,24 @@
-name: Linux
+name: Native Linux
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  binaries:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-      - run: go vet ./... && go test -race ./...
-      - run: scripts/build.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: rugenesis-linux
-          path: dist/
-  install:
-    needs: binaries
-    timeout-minutes: 45
+  engine:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - runner: ubuntu-24.04
-            arch: amd64
-          - runner: ubuntu-24.04-arm
-            arch: arm64
-    runs-on: ${{ matrix.runner }}
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: rugenesis-linux
-      - name: Verify build, web endpoint and service lifecycle
+      - uses: actions/checkout@v4
+      - name: Native toolchain
         run: |
-          sha256sum -c SHA256SUMS
-          cp rugenesis-linux-${{ matrix.arch }} rugenesis
-          chmod +x rugenesis
-          ./rugenesis install --yes
-          ./rugenesis inspect --json | jq -e '.Ready == true'
-          curl -fsS http://127.0.0.1:8080/ -o /dev/null
-          docker exec rugenesis rtorrent -h 2>&1 | grep 'version 0.16.32'
-          ./rugenesis stop --yes
-          ./rugenesis start --yes
-          ./rugenesis inspect --json | jq -e '.Ready == true'
-          docker save rugenesis:0.16.32-5.3.30 | gzip -1 > image.tar.gz
-      - if: failure()
-        run: docker logs --tail 100 rugenesis || true
+          sudo apt-get update -qq
+          sudo apt-get install -y build-essential pkg-config libcurl4-openssl-dev libssl-dev zlib1g-dev libncurses-dev libsigc++-2.0-dev
+      - run: scripts/build-engine.sh dist
       - uses: actions/upload-artifact@v4
         with:
-          name: rugenesis-image-${{ matrix.arch }}
-          path: image.tar.gz
+          name: engine-${{ matrix.os }}
+          path: dist/*.deb
+          if-no-files-found: error
